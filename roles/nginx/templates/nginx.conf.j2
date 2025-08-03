@@ -1,0 +1,13 @@
+server{
+listen 80;
+
+    root /var/www/react-app/build;
+
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+   
+}

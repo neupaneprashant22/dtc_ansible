@@ -1,0 +1,15 @@
+---
+- name: React app folder
+  file:
+    path: /var/www/react-app
+    state: directory
+
+- name: Create React app
+  command: npx create-react-app /var/www/react-app --use npm
+  args:
+    creates: /var/www/react-app/package.json
+
+- name: Build React app
+  command: npm run build
+  args:
+    chdir: /var/www/react-app
